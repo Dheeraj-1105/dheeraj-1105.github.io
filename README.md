@@ -2,7 +2,7 @@
 
 A static portfolio website that hosts my internship projects, deployed free with GitHub Pages.
 
-**Live site:** `https://YOUR-USERNAME.github.io` (replace with your own link after deploying)
+**Live site:** `https://dheeraj-1105.github.io/` (replace with your own link after deploying)
 
 ![Desktop view](screenshots/desktop.png)
 
