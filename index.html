@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oleti Dheeraj Kumar | Front-end Developer Portfolio</title>
+  <meta name="description" content="Web development projects built during an internship at Elevate Labs: a landing page, a to-do app and a responsive makeover.">
+  <meta property="og:title" content="Your Name | Front-end Developer Portfolio">
+  <meta property="og:description" content="Three front-end projects built with HTML, CSS and vanilla JavaScript.">
+  <meta property="og:image" content="assets/task1.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%235eead4'/%3E%3Cpath d='M8 7l-4 5 4 5M16 7l4 5-4 5' fill='none' stroke='%230b1220' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top">&lt;Your Name /&gt;</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Web development intern · Elevate Labs</p>
+      <h1>I build clean, responsive web pages.</h1>
+      <p class="lead">Three projects, built with plain HTML, CSS and JavaScript. Each one is live below and its code is on GitHub.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn ghost" data-gh href="https://github.com/">GitHub profile</a>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="assets/task1.webp" width="800" height="500" loading="lazy" alt="Nakshatra Nights landing page on desktop">
+          <div class="body">
+            <p class="tag">Task 1</p>
+            <h3>Nakshatra Nights</h3>
+            <p>A responsive landing page for a stargazing camp, with a CSS-only red-light mode and a no-JavaScript mobile menu.</p>
+            <ul class="chips"><li>HTML</li><li>CSS Grid</li><li>Flexbox</li></ul>
+            <a class="btn small" href="task-1-landing-page/">Live demo</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/task2.webp" width="800" height="500" loading="lazy" alt="Elevate to-do app showing a mountain progress panel">
+          <div class="body">
+            <p class="tag">Task 2</p>
+            <h3>Elevate To-Do</h3>
+            <p>A to-do app where finished tasks move a climber up a mountain. Add, edit, delete, undo, filter, and it saves in your browser.</p>
+            <ul class="chips"><li>Vanilla JS</li><li>DOM</li><li>localStorage</li></ul>
+            <a class="btn small" href="task-2-todo-app/">Live demo</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/task4.webp" width="800" height="500" loading="lazy" alt="Ember and Oak coffee roasters website">
+          <div class="body">
+            <p class="tag">Task 4</p>
+            <h3>Mobile-friendly makeover</h3>
+            <p>A desktop-only page converted to mobile with media queries. Compare the <a href="task-4-mobile-friendly/before.html">before</a> with the fixed version.</p>
+            <ul class="chips"><li>Media queries</li><li>Fluid layout</li></ul>
+            <a class="btn small" href="task-4-mobile-friendly/">Live demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="wrap about">
+      <h2>About</h2>
+      <p>I'm learning front-end development through an internship at Elevate Labs. These projects cover layout, responsive design, DOM manipulation and deployment with Git and GitHub Pages.</p>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2>Contact</h2>
+      <p>Want to talk about a project or an opportunity?</p>
+      <a class="btn" href="dheerajkumaroleti.2005@gmail.com">Email me</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Oleti Dheeraj Kumar · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    // On <username>.github.io, point GitHub links at that account automatically
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if (m) document.querySelectorAll('[data-gh]').forEach(function (a) { a.href = 'https://github.com/Dheeraj-1105' + m[1]; });
+  </script>
+</body>
+</html>

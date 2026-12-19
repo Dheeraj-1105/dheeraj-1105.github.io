@@ -1,0 +1,115 @@
+/* ==========================================================
+   AFTER: responsive stylesheet.
+   Step 1 turns every fixed width into a flexible one.
+   Step 2 uses media queries (768px and 480px) to restack the layout.
+   ========================================================== */
+
+/* ---------- 1. Flexible base ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.6; color: #2b1d14; background: #faf5ee; }
+img { max-width: 100%; height: auto; display: block; }   /* images never exceed their container */
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: 38px; margin-bottom: 24px; }
+section { padding: 64px 0; }
+.wrapper { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }   /* side padding only, so sections keep their vertical spacing */   /* was: width: 1200px */
+
+.btn { display: inline-block; background: #f2a65a; color: #2b1d14; padding: 14px 28px; border: 0; border-radius: 6px; font: inherit; font-weight: bold; text-decoration: none; margin-top: 16px; cursor: pointer; }
+:focus-visible { outline: 3px solid #f2a65a; outline-offset: 3px; }
+
+/* Header and navigation */
+.site-header { position: relative; background: #2b1d14; color: #faf5ee; }
+.header-row { min-height: 80px; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 30px; font-weight: bold; text-decoration: none; }
+.main-nav ul { list-style: none; display: flex; }
+.main-nav a { display: block; padding: 12px 20px; text-decoration: none; }
+.main-nav a:hover { color: #f2a65a; }
+.nav-toggle, .nav-btn { display: none; }   /* menu button only exists on small screens */
+
+/* Hero */
+.hero { position: relative; padding-top: 32px; padding-bottom: 0; }
+.hero img { width: 100%; height: 480px; object-fit: cover; object-position: 70% center; }   /* was: width: 1200px */
+.hero-text { position: absolute; left: 84px; top: 50%; transform: translateY(-42%); max-width: 520px; color: #fff; }
+h1 { font-size: 64px; margin-bottom: 16px; }
+
+/* Cards, about, table, contact, footer: fluid grids instead of fixed columns */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.card { background: #fff; border-radius: 10px; overflow: hidden; }
+.card img, .about img { width: 100%; }   /* fill the column, never exceed it */
+.card-body { padding: 20px; }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about p { margin-bottom: 16px; }
+
+.price-table { width: 100%; border-collapse: collapse; background: #fff; }   /* was: width: 1000px */
+.price-table th, .price-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #e6d9c8; }
+.price-table th { background: #2b1d14; color: #faf5ee; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.contact-grid p { margin-bottom: 16px; }
+form label { display: block; margin-bottom: 6px; font-weight: bold; }
+form input, form textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #c9b49b; border-radius: 6px; font: inherit; }   /* was: width: 480px */
+
+.site-footer { background: #2b1d14; color: #faf5ee; padding: 48px 0 24px; }
+.footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.site-footer h3 { margin-bottom: 8px; }
+.copy { text-align: center; font-size: 14px; margin: 32px 24px 0; opacity: .7; }
+
+/* ---------- 2. Tablet and phone: 768px and below ---------- */
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 28px; }
+  section { padding: 40px 0; }
+
+  /* Collapsible menu: the checkbox state opens and closes it, no JavaScript */
+  .nav-toggle { display: block; position: absolute; top: 18px; right: 24px; width: 44px; height: 44px; margin: 0; opacity: 0; z-index: 2; cursor: pointer; }
+  .nav-btn { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+  .nav-btn span, .nav-btn span::before, .nav-btn span::after { display: block; width: 24px; height: 2px; background: #faf5ee; transition: transform .2s, top .2s; }
+  .nav-btn span { position: relative; }
+  .nav-btn span::before, .nav-btn span::after { content: ""; position: absolute; left: 0; }
+  .nav-btn span::before { top: -7px; }
+  .nav-btn span::after { top: 7px; }
+  .nav-toggle:checked + .nav-btn span { background: transparent; }
+  .nav-toggle:checked + .nav-btn span::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle:checked + .nav-btn span::after { top: 0; transform: rotate(-45deg); }
+  .nav-toggle:focus-visible + .nav-btn { outline: 3px solid #f2a65a; border-radius: 6px; }
+
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #2b1d14; border-top: 1px solid #4a3426; }
+  .nav-toggle:checked ~ .main-nav { display: block; }
+  .main-nav ul { flex-direction: column; }
+  .main-nav a { padding: 16px 24px; }
+
+  /* Hero: shorter image, text drops below it */
+  .hero { padding-top: 0; }
+  .hero img { height: 220px; }
+  .hero-text { position: static; transform: none; max-width: none; background: #2b1d14; padding: 24px; }
+
+  /* Stack every multi-column layout */
+  .cards, .about, .contact-grid, .footer-cols { grid-template-columns: 1fr; gap: 24px; }
+  .about { gap: 32px; }
+
+  /* Table rows become small cards, so nothing scrolls sideways */
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+  .price-table { background: none; }
+  .price-table tr { margin-bottom: 16px; background: #fff; border: 1px solid #e6d9c8; border-radius: 8px; overflow: hidden; }
+  .price-table td { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; text-align: right; }
+  .price-table td:last-child { border-bottom: 0; }
+  .price-table td::before { content: attr(data-label); font-weight: bold; text-align: left; }
+}
+
+/* ---------- 3. Small phones: 480px and below ---------- */
+@media (max-width: 480px) {
+  .wrapper { padding-left: 16px; padding-right: 16px; }
+  .nav-toggle { right: 16px; }
+  .main-nav a { padding-inline: 16px; }
+  .logo { font-size: 24px; }
+  h1 { font-size: 30px; }
+  .hero-text { padding: 20px 16px; }
+  .btn { display: block; width: 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

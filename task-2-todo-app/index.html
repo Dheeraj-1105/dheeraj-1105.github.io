@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevate | Climb your to-do list</title>
+  <meta name="description" content="A to-do list where every finished task takes you higher up the mountain.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6b35' d='M2 21L10 5l4 7 2-3 6 12z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section class="summit" aria-labelledby="brand">
+      <header>
+        <h1 id="brand">Elevate</h1>
+        <p id="today" class="today"></p>
+      </header>
+
+      <svg class="mountain" viewBox="0 0 320 220" aria-hidden="true">
+        <circle class="sun" cx="262" cy="48" r="22"/>
+        <path class="peak-back" d="M110 220 L232 80 L320 180 V220Z"/>
+        <path class="peak" d="M0 220 L160 34 L320 220Z"/>
+        <path class="snow" d="M160 34 L127 72 L145 66 L157 80 L171 65 L193 72Z"/>
+        <path id="trail" class="trail" d="M30 208 L118 178 L88 150 L164 122 L124 96 L162 68 L160 34"/>
+        <g class="flag" transform="translate(160 34)"><path class="pole" d="M0 0V-26"/><path class="cloth" d="M0 -26l20 6-20 7z"/></g>
+        <circle id="climber" class="climber" r="8" cx="30" cy="208"/>
+      </svg>
+
+      <div class="progress-text">
+        <strong id="percent">0%</strong>
+        <p id="message" aria-live="polite">Add a task to start your climb.</p>
+      </div>
+      <progress id="progress" class="bar" max="100" value="0" aria-label="Tasks completed"></progress>
+    </section>
+
+    <section class="board" aria-label="Your tasks">
+      <form id="task-form" class="add-form" novalidate>
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" type="text" maxlength="120" placeholder="What is your next step?" autocomplete="off">
+        <label class="sr-only" for="priority">Priority</label>
+        <select id="priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="add-btn" type="submit">Add</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <p id="count" class="count"></p>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="empty"></p>
+
+      <div class="footer-row">
+        <p class="hint">Double-click a task to edit it.</p>
+        <button id="clear-done" type="button" class="link-btn">Clear completed</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credit">Task 2 · Elevate Labs internship project</footer>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button id="undo" type="button">Undo</button>
+  </div>
+
+  <template id="task-template">
+    <li class="task">
+      <input type="checkbox" class="toggle">
+      <span class="text"></span>
+      <span class="badge"></span>
+      <button type="button" class="icon-btn edit">✎</button>
+      <button type="button" class="icon-btn delete">✕</button>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ember &amp; Oak Coffee Roasters</title>
+  <link rel="stylesheet" href="desktop-only.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper header-row">
+      <a class="logo" href="#top">Ember &amp; Oak</a>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#coffees">Coffees</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrapper">
+      <img src="images/hero.svg" width="1200" height="480" alt="Sunrise over hills with steam rising from a cup">
+      <div class="hero-text">
+        <h1>Small-batch coffee, roasted slowly</h1>
+        <p>Beans from three family farms, roasted in our workshop every Thursday.</p>
+        <a class="btn" href="#coffees">Shop the roasts</a>
+      </div>
+    </section>
+
+    <section id="coffees" class="wrapper">
+      <h2>This week's roasts</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="images/ember.svg" width="600" height="400" alt="Bag of Ember dark roast">
+          <div class="card-body"><h3>Ember</h3><p>Dark roast with notes of cocoa and toasted almond.</p></div>
+        </article>
+        <article class="card">
+          <img src="images/oak.svg" width="600" height="400" alt="Bag of Oak medium roast">
+          <div class="card-body"><h3>Oak</h3><p>Medium roast, smooth and balanced with a caramel finish.</p></div>
+        </article>
+        <article class="card">
+          <img src="images/dawn.svg" width="600" height="400" alt="Bag of Dawn light roast">
+          <div class="card-body"><h3>Dawn</h3><p>Light roast, bright and floral with a hint of citrus.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="wrapper about">
+      <img src="images/roaster.svg" width="560" height="420" alt="Our small drum roaster">
+      <div>
+        <h2>Our story</h2>
+        <p>We started roasting in a garage with a second-hand drum roaster and a stubborn belief that coffee should taste like where it grew.</p>
+        <p>Today we still roast in small batches, label every bag with its roast date and pay our farmers above market price.</p>
+      </div>
+    </section>
+
+    <section id="prices" class="wrapper">
+      <h2>Prices</h2>
+      <table class="price-table">
+        <thead><tr><th>Blend</th><th>Roast</th><th>Bag size</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Blend">Ember</td><td data-label="Roast">Dark</td><td data-label="Bag size">250 g</td><td data-label="Price">₹450</td></tr>
+          <tr><td data-label="Blend">Oak</td><td data-label="Roast">Medium</td><td data-label="Bag size">250 g</td><td data-label="Price">₹420</td></tr>
+          <tr><td data-label="Blend">Dawn</td><td data-label="Roast">Light</td><td data-label="Bag size">250 g</td><td data-label="Price">₹480</td></tr>
+          <tr><td data-label="Blend">House decaf</td><td data-label="Roast">Medium</td><td data-label="Bag size">250 g</td><td data-label="Price">₹460</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="visit" class="wrapper contact-grid">
+      <div>
+        <h2>Visit the workshop</h2>
+        <p>12 Orchard Lane, Coorg<br>Open Thursday to Sunday, 9 am to 5 pm</p>
+        <p>hello@example.com</p>
+      </div>
+      <form action="#" onsubmit="return false">
+        <label for="name">Name</label>
+        <input type="text" id="name" autocomplete="name">
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email">
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4"></textarea>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper footer-cols">
+      <div><h3>Ember &amp; Oak</h3><p>Small-batch coffee, roasted slowly.</p></div>
+      <div><h3>Explore</h3><p><a href="#coffees">Coffees</a><br><a href="#story">Our story</a><br><a href="#prices">Prices</a></p></div>
+      <div><h3>Follow</h3><p><a href="https://www.instagram.com/">Instagram</a><br><a href="https://www.youtube.com/">YouTube</a></p></div>
+    </div>
+    <p class="copy">© 2026 Ember &amp; Oak. A fictional brand made for a CSS practice task.</p>
+  </footer>
+</body>
+</html>
